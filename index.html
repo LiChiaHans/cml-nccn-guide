@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CML 慢性骨髓性白血病 — NCCN v2.2027 臨床速查手冊</title>
+  <style>
+    :root {
+      --bg: #f3f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dce5ec;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f5c6e;
+      --primary-light: #e0f2f6;
+      --accent: #0284c7;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --orange-bg: #fff7ed;
+      --orange-border: #f97316;
+      --orange-text: #9a3412;
+      --ok-bg: #f0fdf4;
+      --ok-border: #22c55e;
+      --ok-text: #166534;
+      --lgreen-bg: #f7fee7;
+      --lgreen-border: #84cc16;
+      --lgreen-text: #3f6212;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+      --info-text: #1e40af;
+      --purple-bg: #f5f3ff;
+      --purple-border: #8b5cf6;
+      --purple-text: #5b21b6;
+      --badge-bg: #e2e8f0;
+      --badge-text: #334155;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --sidebar-w: 295px;
+      --topbar-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #293548;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-light: #0c2d42;
+      --accent: #22d3ee;
+      --danger-bg: #2c1215;
+      --danger-border: #f87171;
+      --danger-text: #fca5a5;
+      --warn-bg: #2b200a;
+      --warn-border: #fbbf24;
+      --warn-text: #fde68a;
+      --orange-bg: #2d180a;
+      --orange-border: #fb923c;
+      --orange-text: #fed7aa;
+      --ok-bg: #0b2619;
+      --ok-border: #4ade80;
+      --ok-text: #86efac;
+      --lgreen-bg: #1a290b;
+      --lgreen-border: #a3e635;
+      --lgreen-text: #d9f99d;
+      --info-bg: #0f213d;
+      --info-border: #60a5fa;
+      --info-text: #93c5fd;
+      --purple-bg: #211638;
+      --purple-border: #a78bfa;
+      --purple-text: #ddd6fe;
+      --badge-bg: #1e293b;
+      --badge-text: #cbd5e1;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 18px;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16.5px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .brand .ver {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .portal-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all .15s;
+    }
+    .portal-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .search-wrap {
+      flex: 1;
+      max-width: 420px;
+      margin-left: auto;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 34px 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      font-size: 15px;
+    }
+    .search-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .theme-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all .15s;
+    }
+    .theme-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 14px 12px 36px;
+      z-index: 90;
+      transition: transform .25s ease;
+    }
+    .sidebar-home {
+      display: none;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-align: center;
+    }
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 10px 6px;
+    }
+    .nav-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-code {
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 1px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      margin-top: var(--topbar-h);
+      padding: 26px 30px 80px;
+      max-width: 1180px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b3b49 0%, #0f5c6e 52%, #0284c7 100%);
+      color: #ffffff;
+      padding: 26px 28px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+    .hero p { margin: 0; opacity: 0.94; font-size: 14px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Quick Jump Chips */
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Sections */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--topbar-h) + 16px);
+    }
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .sec-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .sec-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 20px 0 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h4 {
+      font-size: 14.5px;
+      margin: 14px 0 6px;
+      color: var(--primary);
+    }
+    p { margin: 8px 0; }
+    ul, ol { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--info-text);
+      padding: 12px 15px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .callout.danger {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+    .callout.warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .callout.ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .callout.purple {
+      border-color: var(--purple-border);
+      background: var(--purple-bg);
+      color: var(--purple-text);
+    }
+    .callout strong { font-weight: 700; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    .b-cat1 { background: #dcfce7; color: #166534; }
+    .b-cat2b { background: #fef3c7; color: #92400e; }
+    .b-pref { background: #dbeafe; color: #1e40af; }
+    .b-new { background: #f3e8ff; color: #6b21a8; }
+    .b-warn { background: #fee2e2; color: #991b1b; }
+    [data-theme="dark"] .b-cat1 { background: #14532d; color: #86efac; }
+    [data-theme="dark"] .b-cat2b { background: #78350f; color: #fde68a; }
+    [data-theme="dark"] .b-pref { background: #1e3a8a; color: #93c5fd; }
+    [data-theme="dark"] .b-new { background: #4c1d95; color: #ddd6fe; }
+    [data-theme="dark"] .b-warn { background: #7f1d1d; color: #fca5a5; }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 12px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .box h4 { margin-top: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-alt); }
+
+    /* Milestone Matrix Colors */
+    .ms-red { background: #dc2626 !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+    .ms-yellow { background: #facc15 !important; color: #0f172a !important; font-weight: 700; text-align: center; }
+    .ms-orange { background: #fb923c !important; color: #0f172a !important; font-weight: 700; text-align: center; }
+    .ms-lgreen { background: #a3e635 !important; color: #0f172a !important; font-weight: 700; text-align: center; }
+    .ms-green { background: #16a34a !important; color: #ffffff !important; font-weight: 700; text-align: center; }
+
+    /* Interaction Cell Colors */
+    .ddi-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .ddi-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .ddi-danger { background: var(--danger-bg); color: var(--danger-text); font-weight: 600; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Flow steps */
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .flow-step {
+      flex: 1 1 200px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .flow-step .step-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Calculators & Interactive tools */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .calc-field input, .calc-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .calc-result {
+      background: var(--primary-light);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .calc-card .cc-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .calc-card .cc-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 3px;
+    }
+    .calc-card .cc-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .check-item input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Mutation Picker */
+    .mut-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 14px;
+    }
+    .mut-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .mut-btn:hover, .mut-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    mark.hl {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Back to top */
+    #topBtn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      box-shadow: var(--shadow);
+      z-index: 95;
+    }
+
+    .footer-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 960px) {
+      .menu-btn { display: inline-block; }
+      .portal-link { display: none; }
+      .sidebar-home { display: block; }
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: var(--shadow);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main {
+        margin-left: 0;
+        padding: 20px 16px 70px;
+      }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="開啟目錄">☰</button>
+    <div class="brand">
+      <span>🩸 CML 臨床速查手冊</span>
+      <span class="ver">NCCN v2.2027</span>
+    </div>
+    <a class="portal-link" href="https://lichiahans.github.io/hematology-portal/" title="回到血液科臨床資源入口網">🏠 回到首頁</a>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="全文搜尋：Asciminib、T315I、ELTS、里程碑、PPI、懷孕、TFR..." aria-label="搜尋指引內容" />
+      <button class="search-clear" id="searchClear" aria-label="清除搜尋">✕</button>
+    </div>
+    <span class="search-count" id="searchCount"></span>
+    <button class="theme-btn" id="themeBtn" title="切換深色／淺色模式">🌙 深色</button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar" aria-label="章節快速導覽">
+    <a class="sidebar-home" href="https://lichiahans.github.io/hematology-portal/">🏠 回到血液科入口網首頁</a>
+
+    <div class="nav-group-title">版本與初診評估</div>
+    <a class="nav-link" href="#updates"><span>🆕 v2.2027 更新重點</span><span class="nav-code">UPDATES</span></a>
+    <a class="nav-link" href="#workup"><span>🔍 初診檢查與轉錄本變異</span><span class="nav-code">CML-1</span></a>
+    <a class="nav-link" href="#risk-calc"><span>🧮 預後風險計算機 (ELTS)</span><span class="nav-code">CML-A</span></a>
+
+    <div class="nav-group-title">慢性期治療與監測</div>
+    <a class="nav-link" href="#cp-cml"><span>💊 慢性期一線治療與劑量</span><span class="nav-code">CML-2</span></a>
+    <a class="nav-link" href="#milestones"><span>🚦 早期反應里程碑 (3/6/12m)</span><span class="nav-code">CML-3</span></a>
+    <a class="nav-link" href="#mutations"><span>🧬 突變圖譜與換藥速查</span><span class="nav-code">CML-5</span></a>
+
+    <div class="nav-group-title">進展期與異體移植</div>
+    <a class="nav-link" href="#advanced-cml"><span>⚡ 加速期與芽球期 (AP/BP)</span><span class="nav-code">CML-B/4</span></a>
+    <a class="nav-link" href="#allo-hct"><span>🏥 異體幹細胞移植與追蹤</span><span class="nav-code">CML-6</span></a>
+
+    <div class="nav-group-title">用藥安全與交互作用</div>
+    <a class="nav-link" href="#tki-ae"><span>🛡️ TKI 副作用監測與處置</span><span class="nav-code">CML-C</span></a>
+    <a class="nav-link" href="#ddi"><span>⚠️ TKI 藥物與飲食交互作用</span><span class="nav-code">CML-D</span></a>
+
+    <div class="nav-group-title">療效、停藥與特殊族群</div>
+    <a class="nav-link" href="#response-tfr"><span>🎯 療效標準、監測與 TFR 停藥</span><span class="nav-code">CML-F~H</span></a>
+    <a class="nav-link" href="#special-pop"><span>🤰 懷孕哺乳、兒童與疫苗</span><span class="nav-code">CML-E/MS</span></a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="contentRoot">
+    <!-- Hero -->
+    <div class="hero">
+      <h1>慢性骨髓性白血病 (Chronic Myeloid Leukemia, CML) 臨床速查手冊</h1>
+      <p>依據 NCCN Clinical Practice Guidelines in Oncology: Chronic Myeloid Leukemia (Version 2.2027 — July 10, 2026) 完整繁體中文整理、章節快速查找、互動風險計算機與突變用藥對照工具。</p>
+      <div class="hero-meta">
+        <span class="hero-pill">📅 NCCN v2.2027 (2026/07/10)</span>
+        <span class="hero-pill">🧮 ELTS / Sokal / Hasford / EUTOS 計算機</span>
+        <span class="hero-pill">🧬 BCR::ABL1 突變換藥速查器</span>
+        <span class="hero-pill">✅ TFR 停藥檢核表</span>
+        <span class="hero-pill">⌨️ 按 / 快速全文檢索</span>
+      </div>
+    </div>
+
+    <!-- Quick Jump Chips -->
+    <div class="quick-bar">
+      <a class="chip" href="#updates">🆕 v2.2027 更新</a>
+      <a class="chip" href="#workup">🔍 初診與流式</a>
+      <a class="chip" href="#risk-calc">🧮 ELTS 風險計算機</a>
+      <a class="chip" href="#cp-cml">💊 CP-CML 一線 TKI</a>
+      <a class="chip" href="#milestones">🚦 3/6/12m 里程碑</a>
+      <a class="chip" href="#mutations">🧬 突變換藥速查</a>
+      <a class="chip" href="#advanced-cml">⚡ AP / BP-CML</a>
+      <a class="chip" href="#allo-hct">🏥 Allo-HCT</a>
+      <a class="chip" href="#tki-ae">🛡️ TKI 副作用</a>
+      <a class="chip" href="#ddi">⚠️ 藥物交互作用</a>
+      <a class="chip" href="#response-tfr" onclick="openTab('rt-tfr')">🛑 TFR 停藥檢核</a>
+      <a class="chip" href="#special-pop">🤰 懷孕與哺乳</a>
+    </div>
+
+    <!-- 1. UPDATES -->
+    <section class="card" id="updates">
+      <div class="sec-header">
+        <h2>1. v2.2027 與 v1.2027 重大更新重點</h2>
+        <div class="sec-tags">
+          <span class="code-tag">UPDATES</span>
+          <span class="badge b-new">2026/07/10 最新版</span>
+        </div>
+      </div>
+
+      <div class="callout purple">
+        <strong>v2.2027 更新 (MS-1)：</strong>全面更新討論章節 (Discussion) 內容，使其與 v1.2027 演算法修正完全一致（納入 ASC4FIRST 2 年追蹤、ASXL1 突變、低劑量／減量 TKI 實證、兒童 CML 與新興 TKI 臨床試驗數據）。
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>🔬 診斷、分期與風險評估更新 (v1.2027)</h4>
+          <ul>
+            <li><strong>CML-1 初診檢查</strong>：
+              <ul>
+                <li>脾臟大小明確要求<strong>僅以觸診測量</strong> (palpation only，左肋緣下公分數)。</li>
+                <li>新增<strong>骨髓抽吸液完整流式細胞儀 (Flow cytometry)</strong> 檢查，鑑別芽球譜系與區分異常 B 淋巴母細胞與正常 hematogones（標記：MPO, CD117, CD13, CD33, TdT, cCD3, CD19, CD10, CD20）。</li>
+                <li><strong>骨髓性基因突變分析 (Myeloid mutational analysis)</strong> 移除「Consider」，成為所有 CP-CML 及進展期 CML 之<strong>常規推薦</strong>。</li>
+                <li>強調 FISH 陽性但 qPCR 陰性時須評估<strong>非典型 BCR::ABL1 轉錄本</strong>（D-FISH 或定性 RT-PCR），並轉介罕見血液惡性腫瘤中心。</li>
+              </ul>
+            </li>
+            <li><strong>CML-A 風險計分</strong>：<strong>ELTS 分數</strong>移至首位並明訂為<strong>首選 (Preferred)</strong>；新增 <strong>EUTOS 雙變項分數</strong>。</li>
+            <li><strong>CML-B 進展期定義</strong>：AP-CML 增列「周邊血或骨髓<strong>無異常淋巴母細胞</strong>」；淋巴系 BP-CML 改為「<strong>出現任何異常淋巴母細胞</strong>」（註腳 c 補充：極低量異常淋巴母細胞臨床表現較惰性，可能較適合歸類為 AP-CML）。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>💊 治療、安全與 TFR 停藥更新 (v1.2027)</h4>
+          <ul>
+            <li><strong>Asciminib 禁忌症全指引一致化 (CML-1/2A/4A/5/6)</strong>：缺乏 ABL1 exon 2 之 CML 異構體（如 <code>b2(e13)a3</code>、<code>b3(e14)a3</code>）對 Asciminib 具高度抗藥性，<strong>禁用 Asciminib</strong>。</li>
+            <li><strong>CML-4 進展期治療</strong>：補齊 TKI 毒性、藥物交互作用與藥費考量；AP-CML 增列「達標續用原 TKI／未達標或惡化改用替代 TKI」；BP-CML 增列無反應或惡化之處置（替代 TKI ± 類固醇／ALL 或 AML 化療／最佳支持治療）。</li>
+            <li><strong>CML-C 副作用處置</strong>：換用替代 TKI 後若血球低下持續，可考慮生長因子支持；肺動脈高壓 (PAH) 改為轉介心臟／肺血管專科評估 ERA、PDE5i、前列環素類似物（移除口服類固醇／sildenafil）；高血糖改為通知基層醫師或轉介內分泌科。</li>
+            <li><strong>CML-D 藥物交互作用</strong>：當有 <strong>pH 非依賴型 TKI 劑型</strong>可用時，可作為併用 PPI / H2RA / 制酸劑之替代方案。</li>
+            <li><strong>CML-F/G/H 術語與停藥</strong>：將「loss of MMR」統一修訂為「<strong>lack of MMR</strong>」；CML-H 停藥前 TKI 治療時間改為「<strong>使用 TKI 治療至少 3 年</strong>」（移除 approved 字樣），並強調停藥前須諮詢 CML 專家討論戒斷症候群與極罕見進展風險。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WORKUP -->
+    <section class="card" id="workup">
+      <div class="sec-header">
+        <h2>2. 初診檢查、流式細胞與轉錄本／基因評估</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-1</span>
+          <span class="code-tag">MS-3~9</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>📋 必要初診檢查清單 (WORKUP)</h4>
+          <ul>
+            <li><strong>病史與理學檢查 (H&amp;P)</strong>：記錄<strong>僅以觸診測量</strong>之左肋緣下脾臟大小 (cm below costal margin)。</li>
+            <li><strong>CBC ＋ 白血球分類</strong>：若白血球極高，於啟動 TKI 前<strong>首選 Hydroxyurea 降白血球</strong>；白血球分離術 (Leukapheresis) 極少需要，僅限高風險急症（如持續陰莖異常勃起 priapism、呼吸困難、暫時性腦缺血 TIA）。</li>
+            <li><strong>生化檢驗</strong>：含<strong>尿酸 (Uric acid)</strong>、肝腎功能與電解質。</li>
+            <li><strong>骨髓抽吸與切片</strong>：形態學判讀與<strong>染色體核型分析 (至少 20 個分裂中期 metaphases)</strong>，以偵測 Ph 染色體以外之額外染色體異常 (ACAs)。若無法做骨髓染色體，可以骨髓或周邊血 <strong>FISH（至少 100 個間期細胞核）</strong>確認診斷（但不足以分期）。</li>
+            <li><strong>骨髓抽吸液完整流式細胞儀</strong>：鑑別芽球為骨髓系或淋巴系，並區分 B 淋巴母細胞與正常 hematogones：<br><code>MPO, CD117, CD13, CD33, TdT, cCD3, CD19, CD10, CD20</code>。</li>
+            <li><strong>周邊血定量 RT-PCR (qPCR, International Scale [IS])</strong>：建立基線可量化之 <code>BCR::ABL1</code> 轉錄本。</li>
+            <li><strong>B 型肝炎血清學檢查 (Hepatitis B panel)</strong>：TKI 治療期間曾有 HBV 再活化報告。</li>
+            <li><strong>身心困擾評估 (Distress)</strong>：含社會健康決定因子 (DIS-A)。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>🔀 診斷分流與進階評估</h4>
+          <div class="flow-row" style="flex-direction:column;">
+            <div class="flow-step">
+              <div class="step-label">Ph 陽性 或 qPCR BCR::ABL1 陽性 → 慢性期 (CP-CML)</div>
+              <ul>
+                <li>計算預後風險分數（首選 <strong>ELTS</strong>，見 <a href="#risk-calc">CML-A</a>）。</li>
+                <li>執行<strong>骨髓性基因突變分析 (Myeloid mutational analysis)</strong>。</li>
+                <li>進入慢性期一線治療 (<a href="#cp-cml">CML-2</a>)。</li>
+              </ul>
+            </div>
+            <div class="flow-step" style="border-top-color: var(--danger-border);">
+              <div class="step-label" style="color: var(--danger-text);">Ph 陽性 或 qPCR BCR::ABL1 陽性 → 進展期 (AP / BP-CML)</div>
+              <ul>
+                <li>執行<strong>骨髓性基因突變分析</strong>。</li>
+                <li>若考慮異體造血幹細胞移植，安排 <strong>HLA 配對檢測</strong>。</li>
+                <li>進入進展期治療 (<a href="#advanced-cml">CML-4</a>)。</li>
+              </ul>
+            </div>
+            <div class="flow-step" style="border-top-color: var(--warn-border);">
+              <div class="step-label" style="color: var(--warn-text);">Ph 陰性 且 qPCR BCR::ABL1 陰性</div>
+              <ul>
+                <li>評估<strong>非典型 BCR::ABL1 轉錄本</strong>（特別是 FISH 陽性但 qPCR 陰性時，以 D-FISH 或定性 RT-PCR 檢測）。</li>
+                <li>排除 CML 後，評估其他骨髓增生性腫瘤（參考 NCCN MPN 指引）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <strong>🚨 重要臨床警訊 — 非典型轉錄本與 Asciminib 禁忌：</strong>約 2% CML 病人具非典型轉錄本（<code>e1a2</code> [p190]、<code>e19a2</code> [p230]、<code>e13a3</code>、<code>e14a3</code>）。其中缺乏 ABL1 exon 2 之 <strong><code>e13a3 (b2a3)</code> 與 <code>e14a3 (b3a3)</code></strong> 異構體對 <strong>Asciminib 具高度抗藥性（調高劑量亦無效），屬絕對禁忌</strong>！此外，主導型 <code>e1a2 (p190)</code> 與 <code>e19a2 (p230)</code> 預後較差且對 TKI 反應較低，建議轉介具罕見血液惡性腫瘤經驗之醫學中心。
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>🧬 主要路徑額外染色體異常 (Major Route ACAs in Ph+)</h4>
+          <p>包括：<strong>+8 (Trisomy 8)、i(17q)、第二條 Ph (+Ph)、+19 (Trisomy 19) 及第 3 號染色體異常</strong>。於診斷或加速期出現可能對存活具負面預後影響。<em>註：Ph 陰性細胞之克隆演變若出現 <code>monosomy 7 / del(7q)</code> 有進展為 MDS/AML 風險，須密切追蹤。</em></p>
+        </div>
+        <div class="box">
+          <h4>🔬 骨髓性基因突變分析 (Myeloid Mutational Analysis)</h4>
+          <p>表觀遺傳修飾基因突變（如 <strong>ASXL1</strong>、IKZF1、BCOR、TET1/2、DNMT3A/3B、RUNX1）與較低分子反應率及較差 EFS 相關。<strong>ASXL1</strong> 為 CP-CML 最常見次發突變，為一線 Imatinib 或 2G TKI 反應較差及產生抗藥性 BCR::ABL1 突變之獨立預測因子；<strong>ASXL1、DNMT3A、JAK2、TET2</strong> 突變亦與 TKI 治療心血管事件風險上升相關。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RISK CALCULATION TABLE & CALCULATOR -->
+    <section class="card" id="risk-calc">
+      <div class="sec-header">
+        <h2>3. 預後風險計算機 (ELTS / Sokal / Hasford / EUTOS)</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-A</span>
+          <span class="badge b-pref">ELTS 為首選</span>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>臨床重點：</strong>所有新診斷 CP-CML 病人於開始 TKI 治療前皆應計算風險分數。<strong>ELTS (EUTOS Long-Term Survival)</strong> 專注預測 <strong>CML 相關特異性死亡風險</strong>，已成為 NCCN v2.2027 <strong>首選分層系統</strong>；Sokal、Hasford (Euro) 與 EUTOS 則為替代選項。中、高風險族群首選 2G TKI 或 Asciminib。
+      </div>
+
+      <h3>🧮 互動式 CML 四合一預後風險計算機</h3>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="cmlAge">年齡 Age (歲)</label>
+          <input type="number" id="cmlAge" value="55" min="1" max="120" step="1" />
+        </div>
+        <div class="calc-field">
+          <label for="cmlSpleen">脾臟觸診大小 (左肋緣下 cm)</label>
+          <input type="number" id="cmlSpleen" value="4" min="0" max="40" step="0.5" />
+        </div>
+        <div class="calc-field">
+          <label for="cmlPlt">血小板 Platelets (×10⁹/L)</label>
+          <input type="number" id="cmlPlt" value="450" min="1" max="5000" step="10" />
+        </div>
+        <div class="calc-field">
+          <label for="cmlBlasts">周邊血芽球 Blasts (%)</label>
+          <input type="number" id="cmlBlasts" value="2" min="0" max="100" step="0.5" />
+        </div>
+        <div class="calc-field">
+          <label for="cmlEos">周邊血嗜酸性球 Eosinophils (%)</label>
+          <input type="number" id="cmlEos" value="3" min="0" max="100" step="0.5" />
+        </div>
+        <div class="calc-field">
+          <label for="cmlBaso">周邊血嗜鹼性球 Basophils (%)</label>
+          <input type="number" id="cmlBaso" value="4" min="0" max="100" step="0.5" />
+        </div>
+      </div>
+
+      <div class="calc-result" id="cmlRiskResult">
+        <div class="calc-card">
+          <div class="cc-title">ELTS Score (首選 Preferred)</div>
+          <div class="cc-val" id="resElts">—</div>
+          <div class="cc-sub" id="resEltsSub">—</div>
+        </div>
+        <div class="calc-card">
+          <div class="cc-title">Sokal Score</div>
+          <div class="cc-val" id="resSokal">—</div>
+          <div class="cc-sub" id="resSokalSub">—</div>
+        </div>
+        <div class="calc-card">
+          <div class="cc-title">Hasford (Euro) Score</div>
+          <div class="cc-val" id="resEuro">—</div>
+          <div class="cc-sub" id="resEuroSub">—</div>
+        </div>
+        <div class="calc-card">
+          <div class="cc-title">EUTOS Score (2 變項)</div>
+          <div class="cc-val" id="resEutos">—</div>
+          <div class="cc-sub" id="resEutosSub">—</div>
+        </div>
+      </div>
+
+      <h3>📐 NCCN 風險分層公式與切點對照 (CML-A)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>評分系統</th>
+              <th>計算公式</th>
+              <th>低風險 (Low)</th>
+              <th>中風險 (Intermediate)</th>
+              <th>高風險 (High)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ELTS</strong> <span class="badge b-pref">首選</span></td>
+              <td><code>0.0025 × (age/10)³ + 0.0615 × spleen + 0.1052 × blasts + 0.4104 × (plt/1000)⁻⁰·⁵</code></td>
+              <td>≤1.5680</td>
+              <td>&gt;1.5680 且 ≤2.2185</td>
+              <td>&gt;2.2185</td>
+            </tr>
+            <tr>
+              <td><strong>Sokal</strong></td>
+              <td><code>Exp[0.0116×(age-43.4) + 0.0345×(spleen-7.51) + 0.188×((plt/700)²-0.563) + 0.0887×(blasts-2.10)]</code></td>
+              <td>&lt;0.8</td>
+              <td>0.8 – 1.2</td>
+              <td>&gt;1.2</td>
+            </tr>
+            <tr>
+              <td><strong>Hasford (Euro)</strong></td>
+              <td><code>(0.6666×age[&lt;50=0; ≥50=1] + 0.042×spleen + 0.0584×blasts + 0.0413×eos + 0.2039×baso[&lt;3%=0; ≥3%=1] + 1.0956×plt[&lt;1500=0; ≥1500=1]) × 1000</code></td>
+              <td>≤780</td>
+              <td>&gt;780 – ≤1480</td>
+              <td>&gt;1480</td>
+            </tr>
+            <tr>
+              <td><strong>EUTOS (2 變項)</strong> <span class="badge b-new">v1.2027 新增</span></td>
+              <td><code>(0.0700 × basophils) + (0.0402 × spleen)</code></td>
+              <td>≤0.8754</td>
+              <td>—</td>
+              <td>&gt;0.8754</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. CHRONIC PHASE CML -->
+    <section class="card" id="cp-cml">
+      <div class="sec-header">
+        <h2>4. 慢性期 CML (CP-CML) 第一線治療與劑量策略</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-2</span>
+          <span class="code-tag">CML-2A</span>
+          <span class="code-tag">MS-9~15</span>
+          <span class="code-tag">MS-26~28</span>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>不限風險分數之選藥考量：</strong><code>BCR::ABL1</code> 轉錄本型態（缺乏 ABL1 exon 2 禁用 Asciminib）、年齡、共病症、TKI 毒性譜 (CML-C)、給藥頻率／空腹要求、藥物交互作用 (CML-D)、治療目標（長期存活 vs 追求快速 DMR／停藥 TFR 或生育計畫）、藥費（學名藥成本顯著較低）、病人偏好。
+      </div>
+
+      <div class="grid-2">
+        <div class="box" style="border-top: 3px solid var(--ok-border);">
+          <h4>🟢 低風險分數 (Low-Risk Score) 一線治療</h4>
+          <p><strong>首選 (Preferred)：</strong></p>
+          <ul>
+            <li>第一代 (1G) TKI：<strong>Imatinib</strong> <span class="badge b-cat1">Category 1</span></li>
+            <li>第二代 (2G) TKI（依字母順序）：<strong>Bosutinib</strong> <span class="badge b-cat1">Cat 1</span>、<strong>Dasatinib</strong> <span class="badge b-cat1">Cat 1</span>、或 <strong>Nilotinib</strong> <span class="badge b-cat1">Cat 1</span></li>
+            <li>異位結合 (Allosteric / STAMP) TKI：<strong>Asciminib</strong> <span class="badge b-cat1">Category 1</span>（缺乏 ABL1 exon 2 禁用）</li>
+            <li>臨床試驗</li>
+          </ul>
+          <p><small>💡 <strong>族群微調</strong>：年輕病人、有停藥 (TFR) 目標或育齡女性希望快速達 DMR 以利後續生育計畫者，亦可優先考慮 2G TKI 或 Asciminib；年長或合併心血管共病者，<strong>Imatinib</strong> 可能為較佳選擇。</small></p>
+        </div>
+
+        <div class="box" style="border-top: 3px solid var(--warn-border);">
+          <h4>🟠 中／高風險分數 (Intermediate- / High-Risk Score) 一線治療</h4>
+          <p><strong>首選 (Preferred)：</strong>（降低進展至 AP/BP-CML 風險、較快達 MMR/DMR）</p>
+          <ul>
+            <li>第二代 (2G) TKI：<strong>Bosutinib</strong> <span class="badge b-cat1">Cat 1</span>、<strong>Dasatinib</strong> <span class="badge b-cat1">Cat 1</span>、或 <strong>Nilotinib</strong> <span class="badge b-cat1">Cat 1</span></li>
+            <li>異位結合 TKI：<strong>Asciminib</strong> <span class="badge b-cat1">Category 1</span>（缺乏 ABL1 exon 2 禁用）</li>
+          </ul>
+          <p><strong>其他推薦 (Other Recommended)：</strong></p>
+          <ul>
+            <li>第一代 (1G) TKI：<strong>Imatinib</strong>（特別適用於年長且有心血管疾病等共病者）</li>
+            <li>臨床試驗</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>💊 一線 TKI 標準劑量、毒性特徵與減量策略 (MS-10~15, MS-26~28)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>藥物 (代別)</th>
+              <th>CP-CML 標準起始劑量</th>
+              <th>特色與重要毒性傾向</th>
+              <th>低劑量起始／減量實證 (CML-2A / MS-26~28)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Imatinib</strong> (1G)</td>
+              <td>400 mg QD (隨餐)</td>
+              <td>心血管風險最低（年長／CVD 共病首選）；常見水腫、肌肉痙攣、疲倦、低血磷、骨密度下降、可逆性腎功能異常。<em>不建議 800 mg 作為一線。</em></td>
+              <td>不耐受可減量，但 <strong>&lt;300 mg/day</strong> 與較差反應率與存活相關 (JALSG CML202)。穩定 MMR/MR4 可評估半量 (DESTINY) 或間歇給藥 (INTERIM)。</td>
+            </tr>
+            <tr>
+              <td><strong>Dasatinib</strong> (2G)</td>
+              <td>100 mg QD (不限餐)</td>
+              <td>較少心血管／代謝毒性；主要注意<strong>肋膜積液 (28%)</strong>、<strong>肺動脈高壓 (PAH, 5%)</strong>、血小板功能抑制／出血、血球低下。<em>可穿透血腦障壁。</em></td>
+              <td>低／中風險 CP-CML 起始 <strong>50 mg QD</strong> 療效相當；&gt;65–70 歲年長者可考慮 <strong>20 mg QD</strong> (DAVLEC)。不耐受時減至 50 mg (或 20 mg 密切追蹤) 可大幅降低肋膜積液。</td>
+            </tr>
+            <tr>
+              <td><strong>Nilotinib</strong> (2G)</td>
+              <td>300 mg BID (膠囊須空腹)<br><small>註：FDA 核准高生體可用率錠劑可較低劑量且免空腹限制</small></td>
+              <td>注意<strong>動脈血管阻塞事件 (PAOD/CAD/CVA，10 年 17–24%)</strong>、<strong>QTc 延長 (黑框警語)</strong>、高血糖、胰臟炎／脂酶升高、膽紅素升高。</td>
+              <td>一線不耐受或二線轉換 (ENESTswift) 300 mg BID 有效；達持續 DMR ≥1 年後減量至 300 mg QD 再停藥具可行性 (DANTE)。⚠️ 膠囊與新錠劑<strong>不可直接互換</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>Bosutinib</strong> (2G)</td>
+              <td>400 mg QD (隨餐)</td>
+              <td>心血管與肋膜積液風險較低；最常見<strong>腹瀉 (75%，多為初期可控制)</strong> 與<strong>肝指數 ALT/AST 升高</strong>。</td>
+              <td>專家共識建議多數新診斷 CP-CML 可從 <strong>200–300 mg QD</strong> 起始再依耐受度上調，僅高風險病人直接 400 mg QD 起始。</td>
+            </tr>
+            <tr>
+              <td><strong>Asciminib</strong> (STAMP)</td>
+              <td>80 mg QD 或 40 mg BID (空腹)</td>
+              <td>ASC4FIRST 顯示較低停藥率 (5% vs 13%) 與較少腸胃／皮疹／肝毒性；注意高血壓、血球低下、胰臟炎。<strong>缺乏 ABL1 exon 2 絕對禁用！</strong></td>
+              <td>中位追蹤 24 個月之長期毒性仍待持續觀察；有 T315I 突變之二線以上劑量為 <strong>200 mg BID</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <strong>學名藥與不同劑型注意事項 (Footnotes m, n)：</strong>FDA 核准之學名藥 (如 Imatinib、Dasatinib) 具藥動學等效性，為原廠藥之合適替代品且可顯著減輕藥費負擔；但<strong>不同劑型／強度／給藥指示之產品不可任意互換</strong>（請參閱仿單）。由原廠轉換至學名藥（特別是治療窗較窄之 Nilotinib、Bosutinib）時應密切監測療效與副作用。
+      </div>
+
+      <h3>📊 第一線第三期關鍵臨床試驗摘要 (Table 1 &amp; 2)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>試驗名稱</th>
+              <th>治療組別</th>
+              <th>中位追蹤</th>
+              <th>CCyR</th>
+              <th>MMR</th>
+              <th>疾病進展 n (%)</th>
+              <th>PFS / OS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>IRIS</strong></td>
+              <td>Imatinib 400 mg QD (n=553) vs IFN+Ara-C</td>
+              <td>11 年</td>
+              <td>83%</td>
+              <td>—</td>
+              <td>38 (7%) vs 71 (13%)</td>
+              <td>PFS 92% / OS 83%</td>
+            </tr>
+            <tr>
+              <td><strong>DASISION</strong></td>
+              <td>Dasatinib 100 mg QD vs Imatinib 400 mg QD</td>
+              <td>5 年</td>
+              <td>—</td>
+              <td><strong>76%</strong> vs 64% (P=.002)</td>
+              <td>12 (5%) vs 19 (7%)</td>
+              <td>OS 91% vs 90%</td>
+            </tr>
+            <tr>
+              <td><strong>ENESTnd</strong></td>
+              <td>Nilotinib 300 mg BID vs Imatinib 400 mg QD</td>
+              <td>10 年</td>
+              <td>—</td>
+              <td><strong>78%</strong> vs 63% (P&lt;.0001)</td>
+              <td>11 (4%) vs 24 (8.5%)</td>
+              <td>OS 88% vs 88%</td>
+            </tr>
+            <tr>
+              <td><strong>BFORE</strong></td>
+              <td>Bosutinib 400 mg QD vs Imatinib 400 mg QD</td>
+              <td>60 個月</td>
+              <td>83% vs 77%</td>
+              <td><strong>74%</strong> vs 65%</td>
+              <td>6 (2%) vs 7 (3%)</td>
+              <td>OS 95% vs 95%</td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>ASC4FIRST</strong></td>
+              <td>Asciminib 80 mg QD vs Imatinib 400 mg QD</td>
+              <td>27 個月</td>
+              <td>84% vs 62%</td>
+              <td><strong>76%</strong> vs 47% (96w, P&lt;.001)</td>
+              <td>2 (2%) vs 3 (3%)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Asciminib 80 mg QD vs 2G TKI (研究者選擇)</td>
+              <td>26 個月</td>
+              <td>90% vs 83%</td>
+              <td><strong>72%</strong> vs 57% (96w, P&lt;.05)</td>
+              <td>0 vs 1 (1%)</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. EARLY TREATMENT RESPONSE MILESTONES -->
+    <section class="card" id="milestones">
+      <div class="sec-header">
+        <h2>5. 早期治療反應里程碑與處置 (3 / 6 / 12 個月)</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-3</span>
+          <span class="code-tag">CML-3A</span>
+        </div>
+      </div>
+
+      <h3>🚦 BCR::ABL1 (IS) 里程碑燈號矩陣</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">BCR::ABL1 (IS)</th>
+              <th style="text-align:center;">3 個月</th>
+              <th style="text-align:center;">6 個月</th>
+              <th style="text-align:center;">12 個月<sup>r</sup></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>&gt;10%<sup>s</sup></strong></td>
+              <td class="ms-yellow">YELLOW (黃燈)</td>
+              <td class="ms-red" colspan="2">RED (紅燈)</td>
+            </tr>
+            <tr>
+              <td><strong>&gt;1% – 10%<sup>t</sup></strong></td>
+              <td class="ms-green" colspan="2">GREEN (綠燈)</td>
+              <td class="ms-orange">ORANGE (橘燈)</td>
+            </tr>
+            <tr>
+              <td><strong>&gt;0.1% – 1%</strong></td>
+              <td class="ms-green" colspan="2">GREEN (綠燈)</td>
+              <td class="ms-lgreen">LIGHT GREEN (淺綠燈)</td>
+            </tr>
+            <tr>
+              <td><strong>≤0.1%</strong></td>
+              <td class="ms-green" colspan="3">GREEN (綠燈)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>📋 各燈號臨床意義、評估項目與建議處置</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:12%;">燈號</th>
+              <th style="width:16%;">臨床警訊</th>
+              <th>臨床考量與檢查</th>
+              <th>治療建議</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ms-red">RED<br>紅燈</td>
+              <td><strong>TKI 抗藥性疾病</strong><br><small>考慮轉介 CML 專家／臨床試驗</small></td>
+              <td>
+                • 評估病人<strong>服藥順從性</strong>與<strong>藥物交互作用</strong><br>
+                • 考慮 <strong><code>BCR::ABL1</code> 激酶域突變分析</strong>（若無突變可加做骨髓性基因突變套組）<br>
+                • 考慮<strong>骨髓染色體分析</strong>評估額外染色體異常 (ACAs)
+              </td>
+              <td><strong>更換替代 TKI (<a href="#mutations">CML-5</a>)（不可用 Imatinib）</strong>，並<strong>評估異體幹細胞移植 (Allo-HCT)</strong>。</td>
+            </tr>
+            <tr>
+              <td class="ms-yellow">YELLOW<br>黃燈</td>
+              <td><strong>可能 TKI 抗藥性</strong></td>
+              <td>
+                • 評估服藥順從性與藥物交互作用<br>
+                • 考慮 <code>BCR::ABL1</code> 激酶域突變分析
+              </td>
+              <td><strong>更換替代 TKI (CML-5)</strong> <strong>或</strong> <strong>續用原 TKI<sup>s</sup></strong>（若僅略高於 10% 且自基線快速下降，可續用 3 個月再評估；註：Imatinib 分子反應較慢）。</td>
+            </tr>
+            <tr>
+              <td class="ms-orange">ORANGE<br>橘燈</td>
+              <td><strong>可能 TKI 抗藥性</strong></td>
+              <td>
+                • 評估服藥順從性與藥物交互作用<br>
+                • 考慮 <code>BCR::ABL1</code> 激酶域突變分析<br>
+                • 考慮於 12 個月行<strong>骨髓染色體分析</strong>確認是否達 CCyR
+              </td>
+              <td><strong>考慮更換替代 TKI<sup>t</sup> (CML-5)</strong>（2G/3G/Asciminib），<strong>或若已達 CCyR 則續用原 TKI</strong>（若較基線下降 &gt;50% 或僅微幅高於 10%，可續用 3 個月追蹤）。</td>
+            </tr>
+            <tr>
+              <td class="ms-lgreen">LIGHT GREEN<br>淺綠燈</td>
+              <td><strong>TKI 敏感性疾病</strong></td>
+              <td>
+                • 評估服藥順從性與藥物交互作用<br>
+                • 若目標為<strong>長期存活</strong>：≤1% 即屬理想 (Optimal)<br>
+                • 若目標為<strong>停藥無治療緩解 (TFR)</strong>：≤0.1% 為理想
+              </td>
+              <td>• 若已符合目標：<strong>續用原 TKI</strong><br>• 若未符合目標：與病人進行<strong>醫病共享決策 (SDM)</strong>（由 Imatinib 換至 2G TKI 或 Asciminib 可提升反應率，但須權衡不同副作用譜）。</td>
+            </tr>
+            <tr>
+              <td class="ms-green">GREEN<br>綠燈</td>
+              <td><strong>TKI 敏感性疾病</strong></td>
+              <td>
+                • 評估服藥順從性與藥物交互作用<br>
+                • 定期監測反應 (<a href="#response-tfr">CML-G</a>)
+              </td>
+              <td><strong>續用原 TKI</strong>（符合條件之篩選病人後續可評估 TFR 停藥，見 <a href="#response-tfr">CML-H</a>）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout ok">
+        <strong>💡 判讀精髓 (CML-3A)：</strong>① 12 個月達 <code>BCR::ABL1 (IS) ≤0.1%</code> (MMR) 者後續失去反應機率極低，且高度機會達成 DMR (MR4.0)，為未來 TFR 停藥的前提。② <strong>不耐受 (Intolerance)</strong> 而疾病有反應者，隨時適合更換替代 TKI (CML-C)。③ <strong>服藥順從性</strong>是影響療效的最關鍵因子（ADAGIO 研究顯示順從性 ≤85% 者 2 年失去 CCyR 風險為 27% vs 2%）。
+      </div>
+    </section>
+
+    <!-- 6. MUTATION PROFILE -->
+    <section class="card" id="mutations">
+      <div class="sec-header">
+        <h2>6. BCR::ABL1 激酶域突變與後線 TKI 選擇</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-5</span>
+          <span class="code-tag">MS-19~23</span>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>換藥大原則：</strong>
+        <ul style="margin-bottom:0;">
+          <li><strong>一線 Imatinib 抗藥</strong>：依 <code>BCR::ABL1</code> 激酶域突變結果換用替代 TKI（2G TKI、Asciminib 或 Ponatinib）。</li>
+          <li><strong>一線 Asciminib / Bosutinib / Dasatinib / Nilotinib 抗藥</strong>：依突變結果換用<strong>非 Imatinib 之替代 TKI</strong>。⚠️ 若<strong>無可辨識之 BCR::ABL1 突變</strong>，換用另一種 2G TKI 療效有限，此時<strong>首選 Ponatinib</strong>（並考慮 Allo-HCT 或臨床試驗）。</li>
+          <li><strong>T315I 突變</strong>：<strong>Ponatinib</strong> 適用於任何分期（<strong>AP-CML 與 BP-CML 首選</strong>）；<strong>Asciminib (200 mg BID)</strong> 為 CP-CML 與 AP-CML 選項（⚠️ 缺乏 ABL1 exon 2 禁用）。</li>
+          <li><strong>Ponatinib 減毒策略 (OPTIC 試驗)</strong>：建議以 <strong>45 mg QD</strong> 起始，於達到 <code>BCR::ABL1 (IS) ≤1%</code> 後<strong>減量至 15 mg QD</strong>，可大幅降低心血管阻塞事件（10% vs PACE 31%）並維持療效。</li>
+        </ul>
+      </div>
+
+      <h3>🧬 互動式 BCR::ABL1 突變換藥速查器</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);">點選檢出之突變，立即查看禁用與建議 TKI：</p>
+      <div class="mut-pills" id="mutPills">
+        <button class="mut-btn active" data-mut="T315I">T315I</button>
+        <button class="mut-btn" data-mut="T315A">T315A</button>
+        <button class="mut-btn" data-mut="F317">F317C/I/L/V</button>
+        <button class="mut-btn" data-mut="V299L">V299L</button>
+        <button class="mut-btn" data-mut="G250E">G250E</button>
+        <button class="mut-btn" data-mut="Y253H">Y253H / E255K/V</button>
+        <button class="mut-btn" data-mut="F359">F359C/I/V</button>
+        <button class="mut-btn" data-mut="ASC_MUT">A337T / P465S / M244V</button>
+        <button class="mut-btn" data-mut="EXON2">缺乏 ABL1 exon 2 (b2a3/b3a3)</button>
+        <button class="mut-btn" data-mut="NONE">無突變 (2G TKI 抗藥)</button>
+      </div>
+      <div id="mutResult" class="callout ok"></div>
+
+      <h3>📊 NCCN 禁忌突變總表 (CML-5)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">TKI / 治療方式</th>
+              <th>禁忌突變 (不應使用該藥物治療之突變)<sup>ff</sup></th>
+              <th>備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Asciminib</strong></td>
+              <td><code>A337T, P465S, M244V, F359C/I/V</code><br><span class="badge b-warn">缺乏 ABL1 exon 2 亦禁用</span></td>
+              <td>對 T315I 有效 (CP/AP-CML，200 mg BID)；ASCEMBL 試驗顯示 ≥2 線後優於 Bosutinib。</td>
+            </tr>
+            <tr>
+              <td><strong>Bosutinib</strong></td>
+              <td><code>T315I, V299L, G250E, F317L</code><sup>gg</sup></td>
+              <td>對 F317L 活性極低，<strong>F317L 突變時 Nilotinib 優於 Bosutinib</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>Dasatinib</strong></td>
+              <td><code>T315I/A, F317C/I/L/V, V299L</code></td>
+              <td>對 Nilotinib 抗藥突變 (Y253H, E255K/V, F359C/I/V) 具活性。</td>
+            </tr>
+            <tr>
+              <td><strong>Nilotinib</strong></td>
+              <td><code>T315I, Y253H, E255K/V, F359C/I/V</code></td>
+              <td>對 Dasatinib 抗藥突變 (F317L, V299L) 具活性。</td>
+            </tr>
+            <tr>
+              <td><strong>Ponatinib 或 Allo-HCT</strong></td>
+              <td><strong>無 (None)</strong><sup>hh</sup></td>
+              <td>複合突變 (Compound mutations，同一對偶基因 ≥2 個突變，尤含 T315I) 可致 Ponatinib 抗藥，但在 2G TKI 治療後罕見。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);">註：Imatinib 禁忌突變數目繁多不逐一列舉；<code>BCR::ABL1<sup>35INS</sup></code> 曾見於 Imatinib 無反應病人，目前尚無足夠證據證實 2G TKI 可克服此抗藥性。</p>
+    </section>
+
+    <!-- 7. ADVANCED PHASE CML -->
+    <section class="card" id="advanced-cml">
+      <div class="sec-header">
+        <h2>7. 進展期 CML：加速期 (AP-CML) 與芽球期 (BP-CML)</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-B</span>
+          <span class="code-tag">CML-4</span>
+          <span class="code-tag">CML-4A</span>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <strong>診斷標準特別聲明 (CML-B)：</strong>TKI 時代臨床試驗幾乎皆採用 <strong>改良版 MDACC 標準</strong>（AP-CML）與 <strong>IBMTR 標準</strong>（BP-CML）。NCCN 明確<strong>不建議使用 ICC 或 WHO (WHO5) 標準</strong>來診斷 AP-CML 與 BP-CML。
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:50%;">加速期 AP-CML (Modified MDACC 標準)</th>
+              <th style="width:50%;">芽球期 BP-CML (IBMTR 標準)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                符合以下任一項：
+                <ul>
+                  <li>周邊血骨髓芽球 (myeloblasts) <strong>≥15% 且 &lt;30%</strong></li>
+                  <li>周邊血骨髓芽球＋前骨髓球 (promyelocytes) 合計 <strong>≥30%</strong></li>
+                  <li>周邊血嗜鹼性球 (basophils) <strong>≥20%</strong></li>
+                  <li>與治療無關之血小板 <strong>≤100 × 10⁹/L</strong></li>
+                  <li>Ph+ 細胞出現額外克隆染色體異常 (ACA/Ph+)</li>
+                </ul>
+                <strong>且</strong>周邊血或骨髓<strong>無異常淋巴母細胞</strong><sup>c</sup>。
+              </td>
+              <td>
+                <strong>骨髓系 BP-CML (Myeloid BP-CML)：</strong>
+                <ul>
+                  <li>周邊血、骨髓或兩者芽球 <strong>≥30%</strong></li>
+                  <li>白血病細胞髓外浸潤 (Extramedullary infiltrates)</li>
+                </ul>
+                <strong>淋巴系 BP-CML (Lymphoid BP-CML)：</strong>
+                <ul>
+                  <li>周邊血或骨髓出現<strong>任何異常淋巴母細胞</strong><sup>c</sup></li>
+                </ul>
+                <small><sup>c</sup> 異常淋巴母細胞提示 BP-CML；但若流式偵測僅極低量異常淋巴母細胞，臨床表現較惰性，可能較適合歸類為 AP-CML。</small>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>⚡ 進展期 CML 治療路徑 (CML-4)</h3>
+      <div class="callout warn">
+        <strong>預後與重要提醒：</strong>① 於 TKI 治療期間惡化至進展期者，預後比初診即為進展期 (de novo) 更差；TKI 選擇須依既往用藥與 <code>BCR::ABL1</code> 突變圖譜，<strong>既往 TKI 治療中惡化者不建議使用 Imatinib</strong>。② 進展期 TKI 核准劑量與 CP-CML 不同（如 Dasatinib 140 mg QD、Nilotinib 400 mg BID、Bosutinib 500 mg QD）。③ 懷疑 de novo BP-CML vs de novo Ph+ ALL 時，建議以<strong>周邊血顆粒球間期 FISH</strong> 檢測 <code>BCR::ABL1</code> 協助鑑別。
+      </div>
+
+      <div class="grid-3">
+        <div class="box" style="border-top: 3px solid var(--warn-border);">
+          <h4>🟠 加速期 (AP-CML)</h4>
+          <p><strong>初始治療：</strong>臨床試驗，或</p>
+          <ul>
+            <li><strong>首選 (Preferred)</strong>：2G TKI (Bosutinib / Dasatinib / Nilotinib) 或 3G TKI (Ponatinib)</li>
+            <li><strong>特定情況</strong>：1G TKI (Imatinib，限 2G/3G TKI 禁忌者) 或 Asciminib（缺乏 ABL1 exon 2 禁用）</li>
+          </ul>
+          <p><strong>後續處置：</strong></p>
+          <ul>
+            <li>達反應里程碑 (CML-3) → <strong>續用原 TKI</strong></li>
+            <li>無反應／惡化（或 3/6/12m 未達標）→ <strong>異體幹細胞移植 (CML-6)</strong> 或 <strong>替代 TKI</strong>（作為移植橋接）</li>
+          </ul>
+        </div>
+
+        <div class="box" style="border-top: 3px solid var(--purple-border);">
+          <h4>🟣 淋巴系芽球期 (Lymphoid BP-CML)</h4>
+          <p><strong>初始治療：</strong>臨床試驗，或</p>
+          <ul>
+            <li><strong>首選</strong>：<strong>ALL 型誘導化療 (見 NCCN ALL 指引，如 Hyper-CVAD) ＋ TKI</strong>（首選 2G 或 3G TKI）</li>
+            <li><strong>特定情況</strong>（不適合誘導化療）：<strong>TKI ＋ 類固醇</strong></li>
+          </ul>
+          <p><strong>🧠 CNS 預防（必做！）：</strong>淋巴系 BP-CML 強烈建議行<strong>腰椎穿刺 (LP) 與 CNS 預防治療</strong>；已證實 CNS 侵犯時，<strong>Dasatinib</strong> 可穿透血腦障壁為最佳 TKI 選擇。</p>
+        </div>
+
+        <div class="box" style="border-top: 3px solid var(--danger-border);">
+          <h4>🔴 骨髓系芽球期 (Myeloid BP-CML)</h4>
+          <p><strong>初始治療：</strong>臨床試驗，或</p>
+          <ul>
+            <li><strong>首選</strong>：<strong>AML 型誘導化療 (見 NCCN AML 指引) ＋ TKI</strong>（首選 2G 或 3G TKI；合併強化療較單用 TKI 反應率高、OS/EFS 佳）</li>
+            <li><strong>特定情況</strong>（不適合誘導化療）：<strong>單用 TKI</strong></li>
+          </ul>
+          <p><strong>BP-CML 誘導後處置（淋巴／骨髓共通）：</strong></p>
+          <ul>
+            <li><strong>達緩解者</strong>：首選<strong>異體幹細胞移植 (CML-6)</strong>；不適合移植者予鞏固化療 (ALL/AML) ＋ TKI 維持。</li>
+            <li><strong>無反應／惡化</strong>：替代 TKI ± 類固醇／化療，或最佳支持治療。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ALLOGENEIC HCT -->
+    <section class="card" id="allo-hct">
+      <div class="sec-header">
+        <h2>8. 異體造血幹細胞移植 (Allogeneic HCT) 與移植後追蹤</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-6</span>
+          <span class="code-tag">MS-30~32</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>🏥 異體移植適應症與時機</h4>
+          <ul>
+            <li><strong>CP-CML</strong>：對所有可用 TKI 具抗藥性及／或不耐受者。</li>
+            <li><strong>AP-CML</strong>：於 TKI 治療期間疾病進展至 AP-CML 者（或初診 AP-CML 對 TKI 未達里程碑者）。</li>
+            <li><strong>BP-CML</strong>：經誘導治療達到<strong>形態學緩解 (Morphologic remission)</strong> 後應盡早鞏固移植。</li>
+          </ul>
+          <p><small>💡 移植前使用 TKI <strong>不會增加</strong>移植相關毒性。處於第二次慢性期 (CP2) 接受移植之存活率遠優於 AP/BP-CML，故切勿延誤移植而錯失慢性期窗口！</small></p>
+        </div>
+
+        <div class="box">
+          <h4>📈 移植後監測與復發處置 (CML-6)</h4>
+          <ul>
+            <li><strong>達 CCyR 者</strong>：周邊血 qPCR 追蹤 — <strong>前 2 年每 3 個月一次，之後每 3–6 個月一次</strong>。
+              <ul>
+                <li><strong>qPCR 陰性</strong>：既往為 AP-CML 或 BP-CML 者，因復發風險高，<strong>考慮給予移植後 TKI 維持治療至少 1 年</strong>。</li>
+                <li><strong>qPCR 陽性</strong>：與移植團隊討論 <strong>TKI ± 捐贈者淋巴球輸注 (DLI)</strong>，或臨床試驗。</li>
+              </ul>
+            </li>
+            <li><strong>未達 CCyR 或復發者</strong>：與移植團隊討論 <strong>TKI ± DLI</strong> 或臨床試驗。TKI 選擇須依據既往用藥、<strong><code>BCR::ABL1</code> 突變分析</strong>（多數復發仍帶原突變）與移植後共病症。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. TKI ADVERSE EVENTS -->
+    <section class="card" id="tki-ae">
+      <div class="sec-header">
+        <h2>9. TKI 副作用監測與處置原則</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-C 1~4</span>
+          <span class="code-tag">Table 3 / 8</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>🚨 應考慮更換替代 TKI 之非血液學不良事件</h4>
+          <ul>
+            <li><strong>動脈與血管事件</strong>（常見於 Nilotinib、Ponatinib）</li>
+            <li><strong>降壓藥難治之嚴重高血壓</strong>（Ponatinib、Asciminib）</li>
+            <li><strong>肺動脈高壓 (PAH)</strong>（Dasatinib）</li>
+            <li><strong>減量後仍反覆肋膜／心包積液</strong>（Dasatinib；Bosutinib 較少見）</li>
+            <li><strong>減量後仍反覆胰臟炎</strong>（最常見於 Nilotinib、Ponatinib、Asciminib）</li>
+            <li><strong>高血糖</strong>（最常見於 Nilotinib）</li>
+            <li><strong>持續中至重度腎毒性</strong>（所有 TKI）</li>
+            <li><strong>肝功能 (LFT) 異常</strong>（較常見於 Bosutinib、Imatinib）</li>
+            <li><strong>腸胃道出血</strong>（Dasatinib）</li>
+            <li><strong>免疫媒介不良事件</strong>（所有 TKI：腸炎、肺炎、肝炎、心肌炎、心包炎、腎炎）</li>
+            <li><strong>神經毒性</strong>（極罕見於 Imatinib/Dasatinib：類失智、巴金森氏症、顱內高壓）</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>❤️ 心血管預防與血液學毒性原則</h4>
+          <ul>
+            <li><strong>CVD 衛教 (ABCDEs)</strong>：治療前衛教並控制糖尿病、高血壓、高血脂、抽菸與雌激素使用；有心血管危險因子者轉介心臟科評估。</li>
+            <li><strong>血液學毒性（貧血、嗜中性球低下、血小板低下）</strong>：
+              <ul>
+                <li>以暫停 TKI 與依仿單調整劑量為主；更換 TKI 後血球低下仍可能持續。</li>
+                <li>重度貧血 (Grade 3–4) 應檢查網狀紅血球、鐵蛋白、轉鐵蛋白飽和度、B12、葉酸並矯正缺乏；有症狀時輸注紅血球。</li>
+                <li>持續性血球低下可考慮<strong>生長因子支持 (如 G-CSF)</strong>，但長期數據有限；並應考慮<strong>骨髓檢查</strong>以排除進展至 AP/BP-CML 或次發骨髓性腫瘤 (如 MDS)。</li>
+                <li>⚠️ <strong>反對使用紅血球生成素 (ESA)</strong>：增加血栓風險且 CMS/FDA 不支持用於骨髓性惡性腫瘤。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📋 非血液學副作用監測與處置總表 (CML-C Table 1)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:17%;">不良事件</th>
+              <th style="width:24%;">症狀監測重點</th>
+              <th style="width:35%;">支持性處置與檢查</th>
+              <th style="width:24%;">TKI 調整建議</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>心血管／血管事件</strong></td>
+              <td>胸痛、心悸、頭暈、暈厥；胸悶、下肢痙攣／沉重感、臉／肢體無力、視力改變、平衡感喪失、意識混亂</td>
+              <td>控制三高／戒菸／雌激素；核對心臟藥物交互作用；轉介心臟科；<strong>暫停 TKI</strong></td>
+              <td>新發動脈／血管事件時，<strong>盡可能更換替代 TKI</strong>（Nilotinib、Ponatinib 較常見）</td>
+            </tr>
+            <tr>
+              <td><strong>QT 間期延長</strong></td>
+              <td>—</td>
+              <td>監測並矯正<strong>低血鉀／低血鎂</strong>（治療前與定期）；避免併用延長 QT 藥物；<strong>ECG 監測：基線、用藥第 7 天、定期及每次調量後</strong></td>
+              <td>支持治療後症狀仍持續 → <strong>更換替代 TKI</strong>（Nilotinib 較常見）</td>
+            </tr>
+            <tr>
+              <td><strong>高血壓</strong></td>
+              <td>—</td>
+              <td>監測血壓；使用降壓藥；建議轉介心臟科</td>
+              <td>降壓藥無效之嚴重高血壓 → <strong>更換替代 TKI</strong>（Ponatinib、Asciminib 較常見）</td>
+            </tr>
+            <tr>
+              <td><strong>肺動脈高壓 (PAH)</strong></td>
+              <td>呼吸困難、暈厥、疲倦</td>
+              <td><strong>暫停 TKI</strong>；轉介心臟科或肺血管專科評估藥物（ERA、PDE5i、前列環素類似物）</td>
+              <td><strong>更換替代 TKI</strong>（Dasatinib 較常見）</td>
+            </tr>
+            <tr>
+              <td><strong>肺炎 (Pneumonitis)</strong></td>
+              <td>咳嗽、呼吸困難、發燒</td>
+              <td>監測低血氧；<strong>暫停 TKI</strong>；考慮口服類固醇</td>
+              <td><strong>更換替代 TKI</strong></td>
+            </tr>
+            <tr>
+              <td><strong>肋膜／心包積液</strong></td>
+              <td>胸痛／不適、咳嗽、呼吸困難</td>
+              <td><strong>暫停 TKI</strong>；肋膜積液考慮利尿劑與／或口服類固醇；心臟超音波測 LVEF</td>
+              <td rowspan="5">
+                • 支持治療控制不佳 → <strong>減量（密切監測）</strong><br>
+                • 減量後仍持續 → <strong>更換替代 TKI</strong><br>
+                <small>(註：Dasatinib 引起之肋膜積液，換 Imatinib/Nilotinib 復發率低於換 Bosutinib)</small>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>體液滯留與水腫</strong></td>
+              <td>體重增加、下肢／眼眶周圍水腫、腹脹</td>
+              <td>下肢水腫可穿彈性襪；可考慮利尿劑</td>
+            </tr>
+            <tr>
+              <td><strong>高血糖</strong></td>
+              <td>—</td>
+              <td>治療前與定期測血糖；<strong>通知基層醫師或轉介內分泌科</strong></td>
+            </tr>
+            <tr>
+              <td><strong>胰臟炎</strong></td>
+              <td>腹痛</td>
+              <td><strong>暫停 TKI</strong>；檢驗 Amylase 與 Lipase；考慮顯影劑 CT 或 MRI</td>
+            </tr>
+            <tr>
+              <td><strong>肌肉痙攣／骨骼肌肉痛／電解質</strong></td>
+              <td>肌肉抽筋、關節／肌肉痛</td>
+              <td>測 K、Ca、P、CK、甲狀腺功能、Vit D；矯正低血磷／低血鈣／甲狀腺低下／Vit D 缺乏；補水、伸展、通寧水 (tonic water)</td>
+            </tr>
+            <tr>
+              <td><strong>骨質減少／骨質疏鬆</strong></td>
+              <td>監測基線骨密度 (BMD)</td>
+              <td>生活型態調整；排除非 TKI 危險因子；治療前與定期測 <strong>Vitamin D</strong></td>
+              <td><strong>無需停換 TKI (None)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>皮膚：皮疹／乾燥</strong></td>
+              <td>監測並回報皮膚症狀</td>
+              <td>避免久泡熱水澡與緊身衣物；保濕劑、抗組織胺、局部類固醇、必要時全身抗生素或短期類固醇；嚴重者轉介皮膚科</td>
+              <td>支持治療無效考慮減量；因皮疹停藥後<strong>再挑戰仍復發 → 更換替代 TKI</strong></td>
+            </tr>
+            <tr>
+              <td><strong>腸胃道：腹瀉／噁心嘔吐</strong></td>
+              <td>監測腸胃症狀</td>
+              <td><strong>隨餐並配一大杯水服藥</strong>（⚠️ <strong>Nilotinib 膠囊與 Asciminib 除外，須空腹</strong>）；預防或治療性止瀉劑＋補液；止吐依 NCCN Antiemesis 指引；嚴重者會診腸胃科／營養師</td>
+              <td rowspan="3">
+                • 支持治療控制不佳 → <strong>減量（密切監測）</strong><br>
+                • 減量後仍持續 → <strong>更換替代 TKI</strong>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>腎毒性</strong></td>
+              <td>尿量或排尿頻率改變</td>
+              <td>排除交互作用與其他病因；建議會診腎臟科</td>
+            </tr>
+            <tr>
+              <td><strong>肝毒性 / LFT 異常</strong></td>
+              <td>黃疸、茶色尿；限制飲酒</td>
+              <td>監測肝功能；<strong>Grade 3 LFT 異常須暫停 TKI</strong>，待回復至 Grade ≤1 後再重啟；無症狀間接膽紅素上升可能無需介入</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. DRUG INTERACTIONS -->
+    <section class="card" id="ddi">
+      <div class="sec-header">
+        <h2>10. TKI 藥物、草藥與飲食交互作用速查表</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-D 1~3</span>
+          <span class="code-tag">MS-12~13</span>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>每次門診必問完整用藥史（含中草藥與保健食品）！</strong>所有 TKI 皆經肝臟 CYP450 酵素代謝。<strong>抑酸劑注意 (Footnote b)：</strong>Bosutinib、Dasatinib、Nilotinib 併用 PPI / H2RA / 制酸劑會降低藥物暴露量；當有 <strong>pH 非依賴型 TKI 劑型</strong>可用時，可作為併用抑酸劑之替代方案。
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:19%;">併用藥物／食物／保健品</th>
+              <th>Asciminib</th>
+              <th>Bosutinib</th>
+              <th>Dasatinib</th>
+              <th>Imatinib</th>
+              <th>Nilotinib</th>
+              <th>Ponatinib</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>質子幫浦抑制劑 (PPIs)</strong><br><small>Lansoprazole, Rabeprazole, Esomeprazole, Omeprazole, Pantoprazole</small></td>
+              <td class="ddi-ok">無重大交互作用</td>
+              <td class="ddi-warn">暴露量下降</td>
+              <td class="ddi-warn">暴露量下降</td>
+              <td class="ddi-ok">無重大交互作用</td>
+              <td class="ddi-warn">暴露量下降</td>
+              <td class="ddi-warn">暴露量輕微下降</td>
+            </tr>
+            <tr>
+              <td><strong>H2 受體拮抗劑 (H2RAs)</strong><br><small>Famotidine, Ranitidine, Nizatidine</small></td>
+              <td class="ddi-ok">無重大交互作用</td>
+              <td class="ddi-warn">暴露量下降</td>
+              <td class="ddi-warn">暴露量下降</td>
+              <td class="ddi-ok">無重大交互作用</td>
+              <td class="ddi-warn">暴露量下降</td>
+              <td class="ddi-ok">無重大交互作用</td>
+            </tr>
+            <tr>
+              <td><strong>制酸劑 (Antacids)</strong></td>
+              <td class="ddi-ok">無重大交互作用</td>
+              <td class="ddi-warn">暴露量下降</td>
+              <td class="ddi-warn">暴露量下降</td>
+              <td class="ddi-ok">無重大交互作用</td>
+              <td class="ddi-warn">暴露量下降</td>
+              <td class="ddi-ok">無重大交互作用</td>
+            </tr>
+            <tr>
+              <td><strong>抗憂鬱劑</strong><br><small>Fluoxetine, Bupropion, Citalopram</small></td>
+              <td class="ddi-ok">無重大交互作用</td>
+              <td class="ddi-warn">暴露量微升；監測 QTc</td>
+              <td class="ddi-warn">暴露量微升；監測 QTc</td>
+              <td class="ddi-warn">暴露量微升；監測 QTc</td>
+              <td class="ddi-danger">盡量避免 (累積 QTc 延長風險)</td>
+              <td class="ddi-warn">暴露量微升；監測 QTc</td>
+            </tr>
+            <tr>
+              <td><strong>心血管用藥</strong><br><small>Amiodarone, Diltiazem, Verapamil, Simvastatin, Atorvastatin</small></td>
+              <td class="ddi-ok">無重大交互作用</td>
+              <td class="ddi-danger">暴露量與心律不整風險↑；強烈考慮換心臟藥或調量</td>
+              <td class="ddi-danger">暴露量與心律不整風險↑；強烈考慮換心臟藥或調量</td>
+              <td class="ddi-warn">暴露量↑；強烈考慮換心臟藥或調量</td>
+              <td class="ddi-danger">暴露量與心律不整風險↑；避免併用 (AVOID)</td>
+              <td class="ddi-warn">暴露量↑；強烈考慮換心臟藥或調量</td>
+            </tr>
+            <tr>
+              <td><strong>強效 CYP3A4 抑制抗感染藥</strong><br><small>Azoles (Fluconazole ≥200mg, Vori-, Itra-, Posa-, Isavuconazole), Clarithromycin, Telithromycin, Ritonavir</small></td>
+              <td class="ddi-danger" colspan="6" style="text-align:center;"><strong>全數 TKI 暴露量上升</strong> — 強烈考慮改用替代抗感染藥，或依仿單調整 TKI 劑量</td>
+            </tr>
+            <tr>
+              <td><strong>Fluoroquinolones</strong><br><small>Levofloxacin, Moxifloxacin, Ciprofloxacin</small></td>
+              <td class="ddi-ok">無重大交互作用</td>
+              <td class="ddi-warn">監測 QTc</td>
+              <td class="ddi-warn">監測 QTc</td>
+              <td class="ddi-ok">無重大交互作用</td>
+              <td class="ddi-warn">謹慎使用</td>
+              <td class="ddi-ok">無重大交互作用</td>
+            </tr>
+            <tr>
+              <td><strong>草藥／保健食品 (抑制劑)</strong><br><small>薑黃素 (Curcumin/Turmeric)、銀杏 (Ginkgo Biloba)、綠茶萃取物 (Green Tea Extract)</small></td>
+              <td class="ddi-warn" colspan="6" style="text-align:center;"><strong>全數 TKI 暴露量上升</strong> — 強烈建議停用相關保健食品</td>
+            </tr>
+            <tr>
+              <td><strong>草藥 (強效誘導劑)</strong><br><small>聖約翰草 (St. John's Wort)</small></td>
+              <td class="ddi-danger" colspan="6" style="text-align:center;"><strong>全數 TKI 暴露量大幅下降 — 避免併用 (AVOID)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>水果／果汁 (CYP3A4 抑制強弱順序)</strong><br><small>① 葡萄柚 (Grapefruit)<br>② 楊桃 (Star fruit)<br>③ 黑桑椹／覆盆子 (Black mulberry / raspberry)<br>④ 野葡萄 (Wild grape)<br>⑤ 石榴 (Pomegranate)</small></td>
+              <td class="ddi-danger" colspan="6" style="text-align:center;"><strong>全數 TKI 暴露量上升 — 避免食用 (AVOID)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11. RESPONSE CRITERIA, MONITORING & TFR -->
+    <section class="card" id="response-tfr">
+      <div class="sec-header">
+        <h2>11. 療效標準、追蹤頻率與 TFR 停藥條件檢核</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-F</span>
+          <span class="code-tag">CML-G</span>
+          <span class="code-tag">CML-H</span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="rt-criteria">📋 療效與復發定義 (CML-F)</button>
+        <button class="tab-btn" data-tab="rt-monitor">⏱️ 追蹤頻率與突變檢測 (CML-G)</button>
+        <button class="tab-btn" data-tab="rt-tfr">🛑 TFR 停藥條件檢核表 (CML-H)</button>
+      </div>
+
+      <!-- Tab 1: Criteria -->
+      <div class="tab-panel active" id="rt-criteria">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%;">類別</th>
+                <th>NCCN 標準定義 (CML-F)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>完全血液學反應 (CHR)</strong></td>
+                <td>
+                  • 周邊血球完全正常：WBC <strong>&lt;10 × 10⁹/L</strong>、血小板 <strong>&lt;450 × 10⁹/L</strong><br>
+                  • 周邊血無未成熟細胞（無 myelocytes、promyelocytes 或 blasts）<br>
+                  • 疾病症狀消失且可觸診脾腫大完全消退
+                </td>
+              </tr>
+              <tr>
+                <td><strong>細胞遺傳學反應</strong><br><small>(至少檢查 20 個分裂中期)</small></td>
+                <td>
+                  • <strong>完全 (CCyR)</strong>：0% Ph+ metaphases（對應 <code>MR2.0: BCR::ABL1 IS ≤1%</code>）<br>
+                  • <strong>主要 (MCyR)</strong>：0%–35% Ph+ metaphases<br>
+                  • <strong>部分 (PCyR)</strong>：1%–35% Ph+ metaphases<br>
+                  • <strong>次要 (Minor)</strong>：&gt;35% 至 65% Ph+ metaphases
+                </td>
+              </tr>
+              <tr>
+                <td><strong>分子學反應 (IS)</strong></td>
+                <td>
+                  • <strong>早期分子反應 (EMR)</strong>：3 與 6 個月時 <code>BCR::ABL1 (IS) ≤10%</code><br>
+                  • <strong>主要分子反應 (MMR / MR3.0)</strong>：<code>BCR::ABL1 (IS) ≤0.1%</code>（或較標準基線下降 ≥3-log）<br>
+                  • <strong>深度分子反應 (DMR)</strong>：<strong>MR4.0</strong> (<code>≤0.01% IS</code>) 或 <strong>MR4.5</strong> (<code>≤0.0032% IS</code>)<br>
+                  <small><em>註：已廢棄「完全分子反應 (CMR)」名詞，改以具靈敏度定義之 MR4.0 / MR4.5 表述。</em></small>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>復發 (Relapse)</strong></td>
+                <td>
+                  • 任何失去血液學反應之跡象<br>
+                  • 任何失去 CCyR 或其分子對應值（<code>BCR::ABL1 IS</code> 上升至 <strong>&gt;1%</strong>）<br>
+                  • <code>BCR::ABL1</code> 轉錄本上升 <strong>1-log 且未達 MMR (lack of MMR)</strong><sup>a</sup><br>
+                  <small><sup>a</sup> 若仍維持 CCyR 但未達 MMR，不一定代表治療反應不足。</small>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Monitoring -->
+      <div class="tab-panel" id="rt-monitor">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%;">檢測項目</th>
+                <th>NCCN 監測建議 (CML-G)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>血液學 (CBC)</strong></td>
+                <td>前 1–2 個月<strong>每 1–2 週一次</strong>（直至血球穩定正常），之後視血球低下持續狀況決定。</td>
+              </tr>
+              <tr>
+                <td><strong>骨髓染色體分析</strong><sup>a</sup></td>
+                <td>
+                  • 診斷時<br>
+                  • 未達反應里程碑時<br>
+                  • 任何失去血液學反應或失去 CCyR (<code>BCR::ABL1 IS &gt;1%</code>) 時<br>
+                  <small><sup>a</sup> <strong>不建議使用 FISH</strong> 作為常規療效監測工具（研究證據不足）。</small>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>周邊血 qPCR (IS)</strong><br><small>(建議靈敏度 ≥MR4.5)</small></td>
+                <td>
+                  • 診斷時<br>
+                  • 治療開始後<strong>每 3 個月一次</strong>。達成 <code>BCR::ABL1 (IS) ≤1% (MR2.0)</code> 後，<strong>每 3 個月一次持續 2 年，之後每 3–6 個月一次</strong>。<br>
+                  • 若在 MMR 狀態下出現 <strong>1-log 上升</strong>，應於 <strong>1–3 個月內重複檢測 qPCR</strong>。
+                </td>
+              </tr>
+              <tr>
+                <td><strong><code>BCR::ABL1</code> 激酶域突變分析</strong><sup>b</sup></td>
+                <td>
+                  • <strong>CP-CML</strong>：未達反應里程碑、失去血液學反應、失去 CCyR (<code>&gt;1% IS</code>)、或轉錄本 1-log 上升且未達 MMR 時。<br>
+                  • <strong>疾病進展至 AP-CML 或 BP-CML</strong> 時。<br>
+                  <small><sup>b</sup> 若未檢出 BCR::ABL1 激酶域突變，考慮<strong>骨髓性突變套組 (NGS)</strong> 尋找非 BCR::ABL1 依賴型抗藥突變。</small>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: TFR Checklist -->
+      <div class="tab-panel" id="rt-tfr">
+        <div class="callout warn">
+          <strong>TFR 停藥前提 (CML-H)：</strong>在臨床試驗之外，唯有<strong>以下 7 項條件全數符合</strong>且經 CML 專家充分討論風險（含 TKI 戒斷症候群、加強追蹤需求及極罕見進展至進展期風險）並取得病人同意後，才可考慮嘗試停用 TKI！
+        </div>
+
+        <h4>✅ 互動式 TKI 停藥 (TFR) 資格檢核表</h4>
+        <div class="check-grid" id="tfrChecks">
+          <label class="check-item"><input type="checkbox" class="tfr-cb"> <span>1. <strong>慢性期 CP-CML</strong>，且<strong>從無 AP-CML 或 BP-CML 病史</strong>。</span></label>
+          <label class="check-item"><input type="checkbox" class="tfr-cb"> <span>2. 接受 TKI 治療<strong>至少 3 年</strong>（EURO-SKI 顯示治療越久成功率越高）。</span></label>
+          <label class="check-item"><input type="checkbox" class="tfr-cb"> <span>3. 既往有<strong>可量化之典型 <code>BCR::ABL1</code> 轉錄本</strong>紀錄。</span></label>
+          <label class="check-item"><input type="checkbox" class="tfr-cb"> <span>4. 持續穩定深度分子反應 <strong>MR4.0 (≤0.01% IS) 至少 2 年</strong>（至少 4 次檢測、每次間隔 ≥3 個月確認）。</span></label>
+          <label class="check-item"><input type="checkbox" class="tfr-cb"> <span>5. 具備可靠之 <strong>qPCR (IS) 檢測（靈敏度 ≥MR4.5 [≤0.0032%]，且 2 週內可發報告）</strong>。</span></label>
+          <label class="check-item"><input type="checkbox" class="tfr-cb"> <span>6. 病人同意接受<strong>密集分子監測</strong>：前 6 個月每 1–2 個月、第 7–12 個月每 2 個月、之後無限期每 3 個月一次。</span></label>
+          <label class="check-item"><input type="checkbox" class="tfr-cb"> <span>7. 病人了解若<strong>失去 MMR (&gt;0.1% IS) 須於 4 週內立即重啟 TKI</strong>，且每月測 qPCR 至恢復 MMR，之後無限期每 3 個月追蹤。</span></label>
+        </div>
+        <div id="tfrResult" class="callout info"></div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="box">
+            <h4>🔄 重啟治療與轉介專家時機</h4>
+            <ul>
+              <li>約 <strong>40%–60%</strong> 病人於停藥後 12 個月內復發（最早可於 1 個月發生），幾乎所有病人於立即重啟 TKI 後皆可重獲 DMR。</li>
+              <li>若重啟 TKI <strong>3 個月後仍未恢復 MMR</strong>：須做 <code>BCR::ABL1</code> 突變分析、持續每月 qPCR 監測 6 個月，並<strong>諮詢 NCCN 專家或專業中心</strong>。</li>
+              <li>若發生停藥相關嚴重不良事件或任何時間進展至 AP/BP-CML，亦須諮詢專家中心。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>🦴 TKI 戒斷症候群 (TKI Withdrawal Syndrome)</h4>
+            <ul>
+              <li>表現：停藥後新發或加重之<strong>骨骼肌肉疼痛</strong>（關節痛、肌痛、抽筋、骨痛）與／或搔癢（EURO-SKI 發生率 Grade 1–2 約 31%、Grade 3 約 1%）。</li>
+              <li>病程：多於停藥後前 3 個月上升，約 6 個月回到基線並逐漸改善；<strong>不影響分子復發率</strong>。</li>
+              <li>處置：增加身體活動、止痛藥（Acetaminophen、NSAIDs）或短期口服類固醇，協助病人維持無治療狀態。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. SPECIAL POPULATIONS & APPENDIX -->
+    <section class="card" id="special-pop">
+      <div class="sec-header">
+        <h2>12. 特殊族群：懷孕哺乳、兒童 CML、疫苗與附錄</h2>
+        <div class="sec-tags">
+          <span class="code-tag">CML-E</span>
+          <span class="code-tag">MS-32~36</span>
+          <span class="code-tag">CAT-1</span>
+          <span class="code-tag">ABBR-1</span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="sp-preg">🤰 懷孕與哺乳 (CML-E)</button>
+        <button class="tab-btn" data-tab="sp-ped">🧒 兒童 CML (MS-35)</button>
+        <button class="tab-btn" data-tab="sp-vax">💉 疫苗與新興 TKI (MS-36/50)</button>
+        <button class="tab-btn" data-tab="sp-abbr">📖 證據等級與縮寫 (CAT/ABBR)</button>
+      </div>
+
+      <!-- Pregnancy -->
+      <div class="tab-panel active" id="sp-preg">
+        <div class="grid-2">
+          <div class="box">
+            <h4>👶 備孕與生育保存 (Conception &amp; Fertility)</h4>
+            <ul>
+              <li><strong>男性病人</strong>：TKI 不影響男性生育力，女性伴侶流產或胎兒異常率亦未上升；<strong>計畫懷孕時無需停用 TKI</strong>。治療前可考慮凍精。</li>
+              <li><strong>女性病人</strong>：懷孕期間使用 TKI 會增加流產與致畸胎風險（尤以<strong>第一孕期</strong>為甚）。<strong>強烈反對在服用 TKI 期間受孕</strong>；自然受孕前須先停用 TKI 並於孕期持續停藥（停藥洗脫期與「安全」停藥分子深度目前尚無定論，建議先達 DMR 並轉介 CML 專家與高危險妊娠產科）。</li>
+              <li><strong>生育保存 (IVF)</strong>：所有育齡病人啟動 TKI 前應討論生育保存；女性取卵前須停用 TKI（通常建議至少停藥 <strong>1 個月</strong>）。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>🤰 孕期治療、監測與哺乳</h4>
+            <ul>
+              <li><strong>孕期需治療時</strong>：<strong>首選干擾素 (Peginterferon alfa-2a)</strong>（早期介入有助於停 TKI 後維持分子緩解；Ropeginterferon alfa-2b 孕期 CML 數據極有限）。</li>
+              <li><strong>反對使用 Hydroxyurea</strong>（尤以第一孕期）。</li>
+              <li><strong>支持與急症</strong>：白血球／血小板上升可用<strong>白血球／血小板分離術 (Leukapheresis)</strong>；血小板過多可考慮<strong>低劑量 Aspirin 或 LMWH</strong>。</li>
+              <li><strong>孕期追蹤</strong>：<strong>每月 CBC+diff</strong> 及 <strong>每 1–3 個月 qPCR</strong>。</li>
+              <li><strong>哺乳 (Breastfeeding)</strong>：產後可重啟 TKI，但<strong>服藥期間禁止哺乳</strong>（TKI 會進入乳汁）。產後前 <strong>2–5 天</strong>可短暫緩用 TKI 以哺餵初乳；已達持續 DMR 者若欲延長無藥哺乳，須密切 qPCR 監測，一旦確認失去 MMR 須立即停哺並重啟 TKI。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pediatric -->
+      <div class="tab-panel" id="sp-ped">
+        <div class="box">
+          <h4>🧒 兒童 CML 特殊考量 (MS-35)</h4>
+          <ul>
+            <li><strong>流行病學</strong>：佔兒童白血病 &lt;3%，診斷中位年齡 11–12 歲，約 10% 初診即為進展期（TKI 時代 de novo 進展期兒童預後相對良好）。</li>
+            <li><strong>核准 TKI</strong>：<strong>Bosutinib、Dasatinib、Imatinib (亦可採 340 mg/m²) 與 Nilotinib 膠囊</strong>已獲核准用於兒童；Ponatinib 與 Asciminib 兒童數據極少。預後計分以 <strong>ELTS</strong> 較 Sokal/Euro 更能區分 PFS。</li>
+            <li><strong>長期副作用監測</strong>：兒童預期壽命長，須密切追蹤<strong>生長遲緩（尤以青春期前用藥影響最大）</strong>、骨代謝異常、甲狀腺異常與青春期／生育發育。生長遲緩時照<strong>骨齡 X 光</strong>，骨密度下降或非創傷骨折時行 <strong>DEXA</strong> 並轉介小兒內分泌科。</li>
+            <li><strong>停藥 (TFR)</strong>：<strong>不建議於臨床試驗之外對兒童停用 TKI</strong>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Vaccines & Emerging -->
+      <div class="tab-panel" id="sp-vax">
+        <div class="grid-2">
+          <div class="box">
+            <h4>💉 疫苗接種原則 (MS-36)</h4>
+            <ul>
+              <li><strong>不活化疫苗安全</strong>：一般成人與兒童於 TKI 治療期間可安全接種不活化疫苗（如<strong>注射型流感疫苗</strong>、<strong>mRNA COVID-19 疫苗</strong> — CML 病人對 mRNA 疫苗血清轉換率與記憶 T 細胞反應良好）。<em>註：TKI 可能輕度影響多醣體肺炎鏈球菌疫苗 (PPS) 之 B 細胞反應。</em></li>
+              <li><strong>避免活毒減毒疫苗</strong>：TKI 治療期間一般<strong>不建議接種活毒疫苗</strong>（如鼻噴式流感疫苗應避免，改打注射型）；達 DMR 病人若確有需求，可考慮短暫停用 TKI 數週後接種。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>🧪 新興研發中 BCR::ABL1 抑制劑 (Table 15)</h4>
+            <ul>
+              <li><strong>Radotinib</strong>：Phase III (REPRISE) 新診斷 CP-CML MMR 83–85%。</li>
+              <li><strong>Flumatinib</strong>：Phase III (FESTnd) 新診斷 CP-CML 12m MMR 53% vs Imatinib 40%。</li>
+              <li><strong>Olverembatinib (HQP1351)</strong>：對多重 TKI 抗藥（含 T315I、Ponatinib/Asciminib 失敗後）具顯著活性（Phase I/II CP-CML MMR 56%）。</li>
+              <li><strong>Vodobatinib</strong>：多重抗藥 CML 之 Phase I/II 試驗 MCyR 70%。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories & Abbreviations -->
+      <div class="tab-panel" id="sp-abbr">
+        <div class="grid-2">
+          <div class="box">
+            <h4>NCCN 證據與偏好等級 (CAT-1)</h4>
+            <ul>
+              <li><strong>Category 1</strong>：高階證據（≥1 個隨機第三期試驗或高品質統合分析）＋ NCCN 一致共識 (≥85%)。</li>
+              <li><strong>Category 2A</strong>：較低階證據 ＋ 一致共識 (≥85%)。<em>本指引未標註者皆為 Cat 2A。</em></li>
+              <li><strong>Category 2B</strong>：較低階證據 ＋ 共識 (50%–84%)。</li>
+              <li><strong>Preferred / Other Recommended / Useful in Certain Circumstances</strong>：依療效、安全性、證據強度與可負擔性分級。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>常用縮寫快速對照 (ABBR-1)</h4>
+            <p style="font-size:13px;line-height:1.8;">
+              <strong>1G/2G/3G</strong> 第一／二／三代 · <strong>ACAs</strong> 額外染色體異常 · <strong>AP-CML</strong> 加速期 CML · <strong>BP-CML</strong> 芽球期 CML · <strong>CCyR / MCyR / PCyR</strong> 完全／主要／部分細胞遺傳學反應 · <strong>CHR</strong> 完全血液學反應 · <strong>CP-CML</strong> 慢性期 CML · <strong>D-FISH</strong> 雙融合螢光原位雜交 · <strong>DLI</strong> 捐贈者淋巴球輸注 · <strong>DMR</strong> 深度分子反應 (MR4.0/MR4.5) · <strong>ELTS</strong> EUTOS 長期存活分數 · <strong>EMR</strong> 早期分子反應 · <strong>HCT</strong> 造血幹細胞移植 · <strong>IS</strong> 國際標準化刻度 · <strong>MMR</strong> 主要分子反應 (≤0.1% IS) · <strong>PAH</strong> 肺動脈高壓 · <strong>Ph</strong> 費城染色體 · <strong>qPCR</strong> 定量反轉錄聚合酶連鎖反應 · <strong>STAMP</strong> 專一標靶 ABL1 肉豆蔻醯基口袋 (Asciminib) · <strong>TFR</strong> 無治療緩解 · <strong>TKI</strong> 酪胺酸激酶抑制劑
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      整理依據：NCCN Clinical Practice Guidelines in Oncology — Chronic Myeloid Leukemia, Version 2.2027 (July 10, 2026)。<br>
+      本網頁僅供醫療專業人員臨床學習與快速查閱參考，實際診療請依最新官方指引與病人個別狀況由醫師獨立判斷。
+    </div>
+  </main>
+
+  <button id="topBtn" title="回到頂端">↑ 頂端</button>
+
+  <script>
+    // 1. Dark / Light Theme Toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('cml-theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = '☀️ 淺色';
+    }
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? '🌙 深色' : '☀️ 淺色';
+      localStorage.setItem('cml-theme', isDark ? 'light' : 'dark');
+    });
+
+    // 2. Mobile Sidebar Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+    sidebar.querySelectorAll('.nav-link').forEach(a => {
+      a.addEventListener('click', () => sidebar.classList.remove('open'));
+    });
+
+    // 3. Tabs
+    function openTab(tabId) {
+      const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (btn) btn.click();
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.closest('section');
+        parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = parent.querySelector('#' + btn.dataset.tab);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // 4. Interactive CML Risk Calculator (ELTS / Sokal / Hasford / EUTOS)
+    function updateCmlRisk() {
+      const age = Math.max(1, parseFloat(document.getElementById('cmlAge').value) || 0);
+      const spleen = Math.max(0, parseFloat(document.getElementById('cmlSpleen').value) || 0);
+      const plt = Math.max(1, parseFloat(document.getElementById('cmlPlt').value) || 1);
+      const blasts = Math.max(0, parseFloat(document.getElementById('cmlBlasts').value) || 0);
+      const eos = Math.max(0, parseFloat(document.getElementById('cmlEos').value) || 0);
+      const baso = Math.max(0, parseFloat(document.getElementById('cmlBaso').value) || 0);
+
+      // ELTS
+      const elts = 0.0025 * Math.pow(age / 10, 3) + 0.0615 * spleen + 0.1052 * blasts + 0.4104 * Math.pow(plt / 1000, -0.5);
+      let eltsCat = '🟢 Low (低風險)', eltsColor = 'var(--ok-border)', eltsHint = '1G / 2G TKI 或 Asciminib 皆為首選';
+      if (elts > 2.2185) { eltsCat = '🔴 High (高風險)'; eltsColor = 'var(--danger-border)'; eltsHint = '首選 2G TKI 或 Asciminib'; }
+      else if (elts > 1.5680) { eltsCat = '🟠 Int (中風險)'; eltsColor = 'var(--orange-border)'; eltsHint = '首選 2G TKI 或 Asciminib'; }
+      const eltsEl = document.getElementById('resElts');
+      eltsEl.textContent = `${elts.toFixed(4)} · ${eltsCat}`;
+      eltsEl.style.color = eltsColor;
+      document.getElementById('resEltsSub').textContent = eltsHint;
+
+      // Sokal
+      const sokal = Math.exp(
+        0.0116 * (age - 43.4) +
+        0.0345 * (spleen - 7.51) +
+        0.188 * (Math.pow(plt / 700, 2) - 0.563) +
+        0.0887 * (blasts - 2.10)
+      );
+      let sokalCat = '🟢 Low', sokalColor = 'var(--ok-border)';
+      if (sokal > 1.2) { sokalCat = '🔴 High'; sokalColor = 'var(--danger-border)'; }
+      else if (sokal >= 0.8) { sokalCat = '🟠 Int'; sokalColor = 'var(--orange-border)'; }
+      const sokalEl = document.getElementById('resSokal');
+      sokalEl.textContent = `${sokal.toFixed(3)} · ${sokalCat}`;
+      sokalEl.style.color = sokalColor;
+      document.getElementById('resSokalSub').textContent = 'Low <0.8 | Int 0.8–1.2 | High >1.2';
+
+      // Hasford (Euro)
+      const euro = (
+        0.6666 * (age < 50 ? 0 : 1) +
+        0.042 * spleen +
+        0.0584 * blasts +
+        0.0413 * eos +
+        0.2039 * (baso < 3 ? 0 : 1) +
+        1.0956 * (plt < 1500 ? 0 : 1)
+      ) * 1000;
+      let euroCat = '🟢 Low', euroColor = 'var(--ok-border)';
+      if (euro > 1480) { euroCat = '🔴 High'; euroColor = 'var(--danger-border)'; }
+      else if (euro > 780) { euroCat = '🟠 Int'; euroColor = 'var(--orange-border)'; }
+      const euroEl = document.getElementById('resEuro');
+      euroEl.textContent = `${Math.round(euro)} · ${euroCat}`;
+      euroEl.style.color = euroColor;
+      document.getElementById('resEuroSub').textContent = 'Low ≤780 | Int 781–1480 | High >1480';
+
+      // EUTOS (2 variables)
+      const eutos = 0.0700 * baso + 0.0402 * spleen;
+      const eutosHigh = eutos > 0.8754;
+      const eutosEl = document.getElementById('resEutos');
+      eutosEl.textContent = `${eutos.toFixed(4)} · ${eutosHigh ? '🔴 High' : '🟢 Low'}`;
+      eutosEl.style.color = eutosHigh ? 'var(--danger-border)' : 'var(--ok-border)';
+      document.getElementById('resEutosSub').textContent = 'Low ≤0.8754 | High >0.8754';
+    }
+    ['cmlAge', 'cmlSpleen', 'cmlPlt', 'cmlBlasts', 'cmlEos', 'cmlBaso'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCmlRisk);
+    });
+    updateCmlRisk();
+
+    // 5. Interactive Mutation -> TKI Selector
+    const mutData = {
+      T315I: {
+        cls: 'danger',
+        title: 'T315I 突變（對 1G 及所有 2G TKI 完全抗藥）',
+        avoid: 'Imatinib、Bosutinib、Dasatinib、Nilotinib',
+        use: '<strong>Ponatinib</strong>（全分期可用，<strong>AP/BP-CML 首選</strong>；CP-CML 採 45 mg → ≤1% IS 減至 15 mg）或 <strong>Asciminib (200 mg BID)</strong>（限 CP-CML / AP-CML，且須確認無 ABL1 exon 2 缺失）或 <strong>Allo-HCT</strong>。'
+      },
+      T315A: {
+        cls: 'warn',
+        title: 'T315A 突變',
+        avoid: 'Dasatinib',
+        use: '可考慮 <strong>Nilotinib、Bosutinib、Asciminib 或 Ponatinib</strong>。'
+      },
+      F317: {
+        cls: 'warn',
+        title: 'F317C / I / L / V 突變',
+        avoid: 'Dasatinib（另 Bosutinib 對 F317L 活性極低）',
+        use: '<strong>Nilotinib</strong>（F317L 時優於 Bosutinib）、<strong>Asciminib</strong> 或 <strong>Ponatinib</strong>。'
+      },
+      V299L: {
+        cls: 'warn',
+        title: 'V299L 突變',
+        avoid: 'Dasatinib、Bosutinib',
+        use: '<strong>Nilotinib、Asciminib 或 Ponatinib</strong>。'
+      },
+      G250E: {
+        cls: 'warn',
+        title: 'G250E 突變',
+        avoid: 'Bosutinib',
+        use: '<strong>Dasatinib、Nilotinib、Asciminib 或 Ponatinib</strong>。'
+      },
+      Y253H: {
+        cls: 'warn',
+        title: 'Y253H / E255K / E255V 突變（高進展與復發風險）',
+        avoid: 'Nilotinib',
+        use: '<strong>Dasatinib、Bosutinib、Asciminib 或 Ponatinib</strong>。'
+      },
+      F359: {
+        cls: 'warn',
+        title: 'F359C / I / V 突變',
+        avoid: 'Nilotinib、Asciminib',
+        use: '<strong>Dasatinib、Bosutinib 或 Ponatinib</strong>。'
+      },
+      ASC_MUT: {
+        cls: 'warn',
+        title: 'A337T / P465S / M244V 突變',
+        avoid: 'Asciminib',
+        use: '依既往用藥選擇 <strong>2G TKI (Bosutinib / Dasatinib / Nilotinib) 或 Ponatinib</strong>。'
+      },
+      EXON2: {
+        cls: 'danger',
+        title: '缺乏 ABL1 exon 2 轉錄本（b2[e13]a3、b3[e14]a3）',
+        avoid: 'Asciminib（絕對禁忌，調高劑量亦無效）',
+        use: '使用 ATP 競爭型 TKI：<strong>Imatinib、Bosutinib、Dasatinib、Nilotinib 或 Ponatinib</strong>。'
+      },
+      NONE: {
+        cls: 'info',
+        title: '一線 2G TKI / Asciminib 抗藥，但無可辨識之 BCR::ABL1 突變',
+        avoid: 'Imatinib（亦不建議單純盲換其他 2G TKI，療效有限）',
+        use: '<strong>首選 Ponatinib</strong>；同時評估 <strong>Allo-HCT</strong>、臨床試驗，並檢驗骨髓性突變套組 (NGS) 尋找非 BCR::ABL1 依賴型抗藥機制。'
+      }
+    };
+    function showMutation(key) {
+      const d = mutData[key];
+      const box = document.getElementById('mutResult');
+      box.className = 'callout ' + d.cls;
+      box.innerHTML = `<strong>${d.title}</strong><br>❌ <strong>禁用／無效：</strong>${d.avoid}<br>✅ <strong>建議選項：</strong>${d.use}`;
+    }
+    document.querySelectorAll('.mut-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mut-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        showMutation(btn.dataset.mut);
+      });
+    });
+    showMutation('T315I');
+
+    // 6. TFR Checklist Evaluator
+    function updateTfr() {
+      const total = document.querySelectorAll('.tfr-cb').length;
+      const checked = document.querySelectorAll('.tfr-cb:checked').length;
+      const el = document.getElementById('tfrResult');
+      if (checked === total) {
+        el.className = 'callout ok';
+        el.innerHTML = `<strong>✅ 已符合全部 ${total}/${total} 項 NCCN TFR 停藥條件！</strong><br>建議經 CML 專家確認並取得病人知情同意後啟動停藥與密集分子追蹤。`;
+      } else {
+        el.className = 'callout info';
+        el.innerHTML = `<strong>目前符合 ${checked}/${total} 項條件。</strong><br>在臨床試驗之外，必須<strong>全數 7 項皆符合</strong>方可考慮嘗試停用 TKI。`;
+      }
+    }
+    document.querySelectorAll('.tfr-cb').forEach(cb => cb.addEventListener('change', updateTfr));
+    updateTfr();
+
+    // 7. Active Nav Highlight & Back to Top
+    const sections = document.querySelectorAll('section.card');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', () => {
+      topBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 110) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // 8. Instant Full-Text Search & Highlight
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const searchCount = document.getElementById('searchCount');
+    const contentRoot = document.getElementById('contentRoot');
+
+    function clearHighlights() {
+      contentRoot.querySelectorAll('mark.hl').forEach(m => {
+        const parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+    }
+
+    function performSearch() {
+      const q = searchInput.value.trim();
+      clearHighlights();
+      searchClear.style.display = q ? 'block' : 'none';
+      if (!q) {
+        sections.forEach(s => s.style.display = '');
+        searchCount.textContent = '';
+        return;
+      }
+      const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      let totalMatches = 0;
+      let firstMark = null;
+
+      sections.forEach(sec => {
+        sec.querySelectorAll('.tab-panel').forEach(p => p.classList.add('active'));
+        let secMatches = 0;
+        const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
+          acceptNode: node => {
+            if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const tag = node.parentNode.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'OPTION') return NodeFilter.FILTER_REJECT;
+            return regex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        nodes.forEach(textNode => {
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          const str = textNode.nodeValue;
+          regex.lastIndex = 0;
+          let m;
+          while ((m = regex.exec(str)) !== null) {
+            if (m.index > lastIdx) frag.appendChild(document.createTextNode(str.slice(lastIdx, m.index)));
+            const mark = document.createElement('mark');
+            mark.className = 'hl';
+            mark.textContent = m[0];
+            frag.appendChild(mark);
+            if (!firstMark) firstMark = mark;
+            secMatches++;
+            totalMatches++;
+            lastIdx = m.index + m[0].length;
+          }
+          if (lastIdx < str.length) frag.appendChild(document.createTextNode(str.slice(lastIdx)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+        sec.style.display = secMatches > 0 ? '' : 'none';
+      });
+
+      searchCount.textContent = totalMatches > 0 ? `${totalMatches} 筆符合` : '無符合結果';
+      if (firstMark) firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    let debounce;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(performSearch, 200);
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      performSearch();
+      searchInput.focus();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
