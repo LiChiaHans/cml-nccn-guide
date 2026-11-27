@@ -148,6 +148,19 @@
       border-color: var(--primary);
       background: var(--primary-light);
     }
+    .who-top-link {
+      font-size: 12.5px;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all .15s;
+      font-weight: 600;
+    }
+    .who-top-link:hover { opacity: 0.88; }
     .search-wrap {
       flex: 1;
       max-width: 420px;
@@ -711,6 +724,7 @@
       <span class="ver">NCCN v2.2027</span>
     </div>
     <a class="portal-link" href="https://lichiahans.github.io/hematology-portal/" title="回到血液科臨床資源入口網">🏠 回到首頁</a>
+    <a class="who-top-link" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch2-cml" target="_blank" rel="noopener" title="開啟 WHO 第 5 版慢性骨髓性白血病 (CML) 分類">🌳 WHO 5th CML</a>
     <div class="search-wrap">
       <input type="text" id="searchInput" class="search-input" placeholder="全文搜尋：Asciminib、T315I、ELTS、里程碑、PPI、懷孕、TFR..." aria-label="搜尋指引內容" />
       <button class="search-clear" id="searchClear" aria-label="清除搜尋">✕</button>
